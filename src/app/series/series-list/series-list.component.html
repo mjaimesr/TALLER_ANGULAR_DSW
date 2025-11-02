@@ -1,0 +1,45 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Columna izquierda: tabla -->
+    <div class="col-8">
+      <table class="table table-striped table-bordered text-center align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (serie of series; track serie.id) {
+            <tr (click)="onSelectSerie(serie)" class="table-row">
+              <td>{{ serie.id }}</td>
+              <td class="text-start text-primary text-decoration-underline" style="cursor: pointer;">
+                {{ serie.name }}
+              </td>
+              <td>{{ serie.channel }}</td>
+              <td>{{ serie.seasons }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <p class="fw-bold mt-3">Average seasons: {{ getAverageSeasons() }}</p>
+    </div>
+
+    <!-- Columna derecha: detalles de la serie -->
+    <div class="col-4" *ngIf="selectedSerie">
+      <img
+        [src]="selectedSerie.image"
+        alt="{{ selectedSerie.name }}"
+        class="img-fluid rounded mb-3"
+      />
+      <h5 class="fw-bold">{{ selectedSerie.name }}</h5>
+      <p>{{ selectedSerie.description }}</p>
+      <a [href]="selectedSerie.website" target="_blank" class="btn btn-outline-primary btn-sm">
+        Visit website
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,15 +1,19 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 import { App } from './app';
+import { SeriesListComponent } from './series/series-list/series-list.component';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterModule.forRoot([])
+        RouterTestingModule,
+        HttpClientModule
       ],
       declarations: [
-        App
+        App,
+        SeriesListComponent
       ],
     }).compileComponents();
   });
@@ -20,10 +24,9 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it(`should have as title 'mynewapp'`, () => {
     const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, mynewapp');
+    const app = fixture.componentInstance;
+    expect(app['title']()).toEqual('mynewapp');
   });
 });
